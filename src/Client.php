@@ -2,9 +2,8 @@
 
 namespace SynergiTech\Creditsafe;
 
-use Lcobucci\JWT\Parser;
+use Lcobucci\JWT\Encoding\JoseEncoder;
 use Lcobucci\JWT\Token;
-use GuzzleHttp\Psr7;
 
 /**
  * Client Class used to store data relating to the client created
@@ -100,7 +99,9 @@ class Client
      */
     public function setToken(string $token): void
     {
-        $this->token = (new Parser())->parse($token);
+        $parser = new Token\Parser(new JoseEncoder());
+
+        $this->token = $parser->parse($token);
     }
 
     /**
